@@ -22,7 +22,6 @@ int main(void)
         money = money + money * percent / 100;
 
         printf("Год %d: %.2f руб.\n", year, money);
-
         year++;
     } while (year <= 10);
 
