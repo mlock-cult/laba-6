@@ -1,33 +1,30 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <windows.h>
-#include <math.h>
 
-// Задание 1.2.4. Покупаем квартиру
+// Задание 2.2.3*. Деньги на счете
 int main(void)
 {
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
 
-    double area, price, salary;
-    double cost, savings, months;
+    double money, percent;
+    int year = 1;
 
-    printf("Введите площадь квартиры: ");
-    scanf("%lf", &area);
+    printf("Введите начальную сумму вклада: ");
+    scanf("%lf", &money);
 
-    printf("Введите стоимость квадратного метра: ");
-    scanf("%lf", &price);
+    printf("Введите годовую процентную ставку: ");
+    scanf("%lf", &percent);
 
-    printf("Введите ежемесячную зарплату: ");
-    scanf("%lf", &salary);
+    do
+    {
+        money = money + money * percent / 100;
 
-    cost = area * price;
-    savings = salary * 0.5;
-    months = ceil(cost / savings);
+        printf("Год %d: %.2f руб.\n", year, money);
 
-    printf("Стоимость квартиры: %.2f руб.\n", cost);
-    printf("Ежемесячные накопления: %.2f руб.\n", savings);
-    printf("Необходимое количество месяцев: %.0f\n", months);
+        year++;
+    } while (year <= 10);
 
     return 0;
 }
